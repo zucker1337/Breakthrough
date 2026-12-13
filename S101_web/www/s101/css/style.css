@@ -1,0 +1,493 @@
+/*
+ * Site S101 — Breakthrough
+ * Feuille de style commune aux six pages.
+ * Mise en forme réalisée uniquement en CSS, sans framework ni JavaScript.
+ */
+
+/* 1. Palette et réglages généraux */
+:root {
+    --nuit: #101c36;
+    --nuit-2: #1b2c4d;
+    --vert: #a8df45;
+    --vert-fonce: #527d18;
+    --orange: #ff9b54;
+    --papier: #f5f3ec;
+    --blanc: #ffffff;
+    --texte: #1b2940;
+    --secondaire: #59677b;
+    --bordure: #dce1e8;
+    --ombre: 0 18px 48px rgba(16, 28, 54, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--texte);
+    background-color: var(--papier);
+    background-image:
+        radial-gradient(rgba(16, 28, 54, 0.07) 1px, transparent 1px);
+    background-size: 19px 19px;
+    font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* 2. Bandeau d'accueil : identité visuelle inspirée du plateau */
+header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 66px max(24px, calc((100% - 1080px) / 2)) 62px;
+    color: var(--blanc);
+    background:
+        linear-gradient(115deg, rgba(16, 28, 54, 0.98), rgba(27, 44, 77, 0.94)),
+        var(--nuit);
+    text-align: left;
+}
+
+header::before {
+    position: absolute;
+    z-index: -1;
+    top: -110px;
+    right: 7%;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 28px;
+    background:
+        linear-gradient(45deg, rgba(168, 223, 69, 0.16) 25%, transparent 25% 75%, rgba(168, 223, 69, 0.16) 75%),
+        linear-gradient(45deg, transparent 25%, rgba(255, 155, 84, 0.14) 25% 75%, transparent 75%);
+    background-position: 0 0, 42px 42px;
+    background-size: 84px 84px;
+    transform: rotate(18deg);
+    content: "";
+}
+
+header::after {
+    position: absolute;
+    right: 10%;
+    bottom: -90px;
+    width: 240px;
+    height: 240px;
+    border: 22px solid rgba(168, 223, 69, 0.12);
+    border-radius: 50%;
+    content: "";
+}
+
+header .surtitre {
+    margin: 0 0 12px;
+    color: var(--vert);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+header h1 {
+    max-width: 760px;
+    margin: 0;
+    color: var(--blanc);
+    font-size: clamp(3rem, 8vw, 6.2rem);
+    font-weight: 900;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+    text-transform: uppercase;
+}
+
+header p:last-child {
+    max-width: 560px;
+    margin: 20px 0 0;
+    color: #d9e2f0;
+    font-size: 1.08rem;
+}
+
+/* 3. Navigation */
+nav {
+    position: relative;
+    z-index: 2;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+    box-shadow: 0 5px 18px rgba(16, 28, 54, 0.06);
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 13px 20px;
+    list-style: none;
+}
+
+nav li {
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: block;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--nuit);
+    font-size: 0.91rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+nav a:hover {
+    color: var(--nuit);
+    background: #edf6dc;
+    transform: translateY(-2px);
+}
+
+nav a[aria-current="page"] {
+    color: var(--nuit);
+    background: var(--vert);
+    border-color: var(--vert);
+}
+
+nav a:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+/* 4. Contenu principal */
+main {
+    width: min(100% - 36px, 1040px);
+    margin: 42px auto 62px;
+    padding: clamp(26px, 5vw, 58px);
+    background: var(--blanc);
+    border: 1px solid rgba(16, 28, 54, 0.08);
+    border-radius: 22px;
+    box-shadow: var(--ombre);
+}
+
+main h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 42px 0 15px;
+    color: var(--nuit);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+}
+
+main h2::before {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 29px;
+    border-radius: 8px;
+    background: var(--vert);
+    content: "";
+}
+
+main h2:first-child {
+    margin-top: 0;
+}
+
+main h3 {
+    margin: 27px 0 9px;
+    color: var(--vert-fonce);
+    font-size: 1.18rem;
+    font-weight: 900;
+}
+
+p {
+    margin: 0 0 17px;
+}
+
+.introduction {
+    max-width: 850px;
+    color: var(--secondaire);
+    font-size: clamp(1.08rem, 2vw, 1.28rem);
+    line-height: 1.8;
+}
+
+strong {
+    color: var(--nuit);
+}
+
+/* 5. Liens, cartes et listes */
+main a {
+    color: #426d13;
+    font-weight: 800;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+main a:hover {
+    color: var(--nuit);
+}
+
+main ul,
+main ol {
+    padding-left: 26px;
+}
+
+main li {
+    margin: 8px 0;
+    padding-left: 4px;
+}
+
+main li::marker {
+    color: var(--vert-fonce);
+    font-weight: 900;
+}
+
+.liste-pages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.liste-pages li {
+    margin: 0;
+    padding: 0;
+}
+
+.liste-pages a {
+    position: relative;
+    display: block;
+    min-height: 118px;
+    height: 100%;
+    padding: 22px 22px 20px;
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: 15px;
+    background: #fbfcf8;
+    color: var(--nuit);
+    font-size: 1.08rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.liste-pages a::after {
+    position: absolute;
+    right: -24px;
+    bottom: -38px;
+    width: 94px;
+    height: 94px;
+    border: 15px solid rgba(168, 223, 69, 0.24);
+    border-radius: 50%;
+    content: "";
+}
+
+.liste-pages a:hover {
+    border-color: var(--vert);
+    box-shadow: 0 12px 25px rgba(16, 28, 54, 0.09);
+    transform: translateY(-4px);
+}
+
+.liste-pages span {
+    display: block;
+    max-width: 92%;
+    margin-top: 6px;
+    color: var(--secondaire);
+    font-size: 0.9rem;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+/* 6. Tableaux et code */
+.tableau-responsive {
+    margin: 20px 0 26px;
+    overflow-x: auto;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--bordure);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: var(--blanc);
+    background: var(--nuit-2);
+    font-size: 0.9rem;
+    letter-spacing: 0.025em;
+}
+
+tr:nth-child(even) td {
+    background: #f7f9f4;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 21px 23px;
+    border: 1px solid #2d4164;
+    border-left: 5px solid var(--vert);
+    border-radius: 13px;
+    background: var(--nuit);
+    color: #f1f5fb;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+}
+
+main p code,
+main li code,
+td code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #eff5e5;
+    color: #385b11;
+}
+
+/* 7. Arbre du programme */
+.arbre-programme {
+    margin: 20px 0 28px;
+    padding: 18px;
+    overflow-x: auto;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    background:
+        linear-gradient(rgba(168, 223, 69, 0.07), rgba(168, 223, 69, 0.07)),
+        #f8faf6;
+}
+
+.arbre-programme pre {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--nuit);
+}
+
+.arbre-programme code {
+    color: var(--nuit);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    white-space: pre;
+}
+
+/* 8. Pied de page */
+footer {
+    padding: 30px 20px;
+    color: #dce5f2;
+    background: var(--nuit);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+footer .noms {
+    color: #aebbd0;
+}
+
+footer a {
+    color: var(--vert);
+    text-underline-offset: 3px;
+}
+
+footer a:hover {
+    color: var(--orange);
+}
+
+/* 9. Lien d'évitement et adaptation mobile */
+.lien-evitement {
+    position: absolute;
+    top: -60px;
+    left: 12px;
+    z-index: 10;
+    padding: 8px 12px;
+    border-radius: 7px;
+    color: var(--nuit);
+    background: var(--blanc);
+}
+
+.lien-evitement:focus {
+    top: 12px;
+}
+
+@media (max-width: 680px) {
+    header {
+        padding: 48px 22px 44px;
+    }
+
+    header::before {
+        right: -120px;
+    }
+
+    nav ul {
+        gap: 4px;
+        padding: 10px 8px;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        font-size: 0.84rem;
+    }
+
+    main {
+        width: min(100% - 22px, 1040px);
+        margin: 22px auto 34px;
+        padding: 26px 21px;
+        border-radius: 16px;
+    }
+
+    main h2 {
+        margin-top: 32px;
+    }
+
+    .liste-pages {
+        grid-template-columns: 1fr;
+    }
+
+    .arbre-programme {
+        padding: 12px;
+    }
+
+    .arbre-programme code {
+        font-size: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}

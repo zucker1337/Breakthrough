@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Projet S101 Breakthrough du groupe 2C : règles, programme C, difficultés et essais.">
+    <title>Breakthrough — Difficultés et corrections</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header>
+        <p class="surtitre">SAE S101 · Groupe 2C</p>
+        <h1>Breakthrough</h1>
+        <p>Présentation du jeu développé en langage C</p>
+    </header>
+    <nav aria-label="Navigation principale">
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="description.html">Le jeu</a></li>
+            <li><a href="architecture.html">Le programme C</a></li>
+            <li><a href="difficultes.html" aria-current="page">Difficultés</a></li>
+            <li><a href="comparaison.html">Comparaison</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+    <main id="contenu">
+
+        <h2>Problèmes rencontrés et corrections consignées</h2>
+        <p>Cette page reprend les corrections mentionnées dans le CHANGELOG. Les problèmes sont formulés à partir des situations décrites dans ce journal ; aucune difficulté supplémentaire n'est ajoutée.</p>
+
+        <h3>1. Un nom de joueur trop long pouvait déborder du tableau</h3>
+        <p><strong>Problème :</strong> un nom de plus de 29 caractères pouvait dépasser la place prévue dans le tableau.</p>
+        <p><strong>Correction :</strong> la saisie du nom a été limitée.</p>
+
+        <h3>2. Les essais ne donnaient pas toujours le même résultat</h3>
+        <p><strong>Problème :</strong> les essais se rejouaient différemment à cause du hasard utilisé par l'ordinateur.</p>
+        <p><strong>Correction :</strong> ajout de la constante <code>GRAINE</code> et appel à <code>srand(GRAINE)</code> au début de <code>main</code>, afin de conserver la même graine et de rendre les essais reproductibles.</p>
+
+        <h3>3. Certains essais ne correspondaient plus au mode de jeu attendu</h3>
+        <p><strong>Problème :</strong> après l'ajout de l'ordinateur, les essais <code>partie-02</code> et <code>partie-04</code> étaient en mode contre l'ordinateur ; celui-ci jouait alors à la place du script de saisie.</p>
+        <p><strong>Correction :</strong> ces deux essais ont été remis en mode deux joueurs.</p>
+
+        <h3>4. Des coordonnées étaient écrites directement dans le code</h3>
+        <p><strong>Problème :</strong> les indices fixes <code>6</code> et <code>5</code> ne permettaient pas de conserver le même déplacement lorsque la valeur de <code>TAILLE</code> changeait.</p>
+        <p><strong>Correction :</strong> remplacement par <code>TAILLE - 2</code> et <code>TAILLE - 3</code>, afin que le déplacement reste correct quelle que soit la taille choisie.</p>
+
+        <h3>5. Des variables étaient lues avant leur initialisation</h3>
+        <p><strong>Problème :</strong> les variables <code>choix</code> et <code>a</code> n'étaient pas initialisées avant leur lecture par <code>scanf</code>.</p>
+        <p><strong>Correction :</strong> elles ont été initialisées avant l'appel à <code>scanf</code>.</p>
+
+        <h3>6. La fonction de choix du mode avait trop de responsabilités</h3>
+        <p><strong>Problème décrit dans le CHANGELOG :</strong> les prénoms pouvaient être perdus à la sortie de <code>choisirMode</code> lorsqu'ils étaient déclarés dans cette fonction.</p>
+        <p><strong>Correction :</strong> <code>choisirMode</code> a été simplifiée pour demander le mode et le renvoyer avec <code>int choisirMode(void)</code>. La lecture des prénoms a été remontée dans <code>main</code>, où ils restent disponibles pendant la partie.</p>
+
+        <h3>7. Les fonctions mélangeaient logique, affichage et saisie</h3>
+        <p><strong>Constat et correction consignés :</strong> le code a été découpé en modules. Les modules <code>plateau</code>, <code>coups</code> et <code>partie</code> ne contiennent aucun <code>printf</code> ni <code>scanf</code> ; l'affichage et la saisie sont dans leurs modules dédiés.</p>
+
+        <h3>8. Les saisies pouvaient être épuisées pendant une partie</h3>
+        <p><strong>Correction consignée :</strong> le programme s'arrête proprement lorsque les saisies sont épuisées : il écrit un message avec <code>fprintf(stderr, ...)</code>, puis termine avec <code>exit(1)</code> au lieu de redemander une saisie.</p>
+
+        <h2>Autres corrections et évolutions notées</h2>
+        <ul>
+            <li>Les commentaires Doxygen (<code>@brief</code>, <code>@param</code>, <code>@return</code>) ont été ajoutés aux fonctions et à la constante <code>TAILLE</code> ; le journal indique que Doxygen ne signalait alors plus d'élément non documenté.</li>
+            <li>Le code a été simplifié après les retours du rendu de la semaine 3.</li>
+            <li>Le journal mentionne le retrait de <code>EOF</code> du code à la suite d'une pénalité hors-cours, sans détailler davantage le problème.</li>
+        </ul>
+
+    </main>
+    <footer>
+        <p>Projet S101 — Breakthrough</p>
+        <p class="noms">Groupe 2C · Epifanov Mohammed · Fashanu Timileyin Solomon · Gabtni Chaima</p>
+        <p><a href="auteurs.txt">Consulter le fichier auteurs.txt</a></p>
+    </footer>
+</body>
+</html>
