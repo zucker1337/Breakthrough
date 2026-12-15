@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="G2C : règles, programme C, difficultés et essais."
+    />
+    <title>Breakthrough — Comparaison des stratégies</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header>
+      <p class="surtitre">G2C</p>
+      <h1>Breakthrough</h1>
+      <p>Présentation du jeu développé en langage C</p>
+    </header>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="description.html">Le jeu</a></li>
+        <li><a href="architecture.html">Le programme C</a></li>
+        <li><a href="difficultes.html">Difficultés</a></li>
+        <li><a href="comparaison.html" aria-current="page">Comparaison</a></li>
+        <li><a href="conclusion.html">Conclusion</a></li>
+      </ul>
+    </nav>
+    <main id="contenu">
+      <h2>Les deux approches de l'adversaire automatique</h2>
+      <p>
+        Le README présente les deux stratégies de l'ordinateur comme le
+        sous-problème choisi pour la comparaison. Le choix se fait au lancement
+        du mode contre l'ordinateur, sans modifier le reste du programme.
+      </p>
+
+      <h3>Préparation des coups possibles</h3>
+      <p>
+        Avant de choisir, l'ordinateur construit la liste de ses coups valides
+        avec <code>listerCoups</code>. La fonction parcourt chaque case du
+        plateau ; pour chaque pion de l'ordinateur, elle essaie les trois cases
+        devant lui et conserve celles que <code>verifierCoup</code> accepte.
+      </p>
+      <p>
+        Il y a au maximum 16 pions et 3 cases possibles par pion, soit 48 coups.
+        Le tableau est donc prévu pour contenir au maximum 48 coups.
+      </p>
+
+      <h3>Approche 1 : choisir au hasard</h3>
+      <p>
+        La fonction <code>coupAuHasard</code> choisit un coup dans la liste avec
+        <code>rand() % nb</code>. Cette approche construit la liste des coups
+        valides puis en prend un au hasard.
+      </p>
+
+      <h3>Approche 2 : choisir le meilleur coup</h3>
+      <p>
+        La fonction <code>meilleurCoup</code> suit les priorités décrites dans
+        le README :
+      </p>
+      <ol>
+        <li>chercher d'abord un coup qui gagne immédiatement ;</li>
+        <li>sinon, chercher un coup qui mange un pion adverse ;</li>
+        <li>si aucun de ces coups n'est trouvé, choisir au hasard.</li>
+      </ol>
+      <p>
+        Cette approche reparcourt la liste jusqu'à deux fois de plus pour
+        chercher le coup gagnant puis la prise. Elle effectue donc davantage de
+        travail que l'approche au hasard.
+      </p>
+
+      <h2>Résultats des deux essais du README</h2>
+      <div class="tableau-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Essai</th>
+              <th>Stratégie de l'ordinateur</th>
+              <th>Résultat consigné</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>partie-05</code></td>
+              <td>Approche 1 : au hasard.</td>
+              <td>Les Blancs traversent le plateau et gagnent en 11 coups.</td>
+            </tr>
+            <tr>
+              <td><code>partie-06</code></td>
+              <td>Approche 2 : meilleur coup.</td>
+              <td>
+                L'ordinateur prend le pion dès qu'il passe à sa portée et gagne
+                en 32 coups.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Ces résultats correspondent aux deux essais enregistrés dans le projet.
+        Ils décrivent ces parties rejouables et ne constituent pas une mesure
+        sur un grand nombre de parties.
+      </p>
+
+      <h2>Reproductibilité des essais</h2>
+      <p>
+        La graine du hasard est fixée avec <code>srand(GRAINE)</code> au début
+        de <code>main</code>. Ainsi, une partie rejouée donne toujours le même
+        résultat. Le README indique que remplacer cet appel par
+        <code>srand(time(NULL))</code> permettrait d'obtenir des parties
+        différentes à chaque lancement.
+      </p>
+
+      <h2>Choix de la stratégie</h2>
+      <p>
+        En mode 2, le programme demande de choisir entre
+        <strong>1 pour le hasard</strong> et
+        <strong>2 pour le meilleur coup</strong>. La fonction
+        <code>coupOrdinateur</code> fournit le coup selon la stratégie choisie.
+      </p>
+    </main>
+    <footer>
+      <p>Projet S101 — Breakthrough</p>
+      <p class="noms">
+        G2C · Epifanov Mohammed · Fashanu Timileyin Solomon · Gabtni Chaima
+      </p>
+      <p><a href="auteurs.txt">Consulter le fichier auteurs.txt</a></p>
+    </footer>
+  </body>
+</html>

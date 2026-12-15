@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="G2C : règles, programme C, difficultés et essais."
+    />
+    <title>Breakthrough — Architecture du programme C</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header>
+      <p class="surtitre">G2C</p>
+      <h1>Breakthrough</h1>
+      <p>Présentation du jeu développé en langage C</p>
+    </header>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="description.html">Le jeu</a></li>
+        <li>
+          <a href="architecture.html" aria-current="page">Le programme C</a>
+        </li>
+        <li><a href="difficultes.html">Difficultés</a></li>
+        <li><a href="comparaison.html">Comparaison</a></li>
+        <li><a href="conclusion.html">Conclusion</a></li>
+      </ul>
+    </nav>
+    <main id="contenu">
+      <h2>Organisation générale</h2>
+      <p>
+        <code>jeu.c</code> ne contient que le programme principal. Le reste est
+        réparti dans le dossier <code>lib/</code>, avec un fichier
+        <code>.h</code> pour les déclarations et un fichier <code>.c</code> pour
+        le code.
+      </p>
+      <p>
+        Les trois premiers modules — <code>partie</code>,
+        <code>plateau</code> et <code>coups</code> — constituent la logique du
+        jeu. Ils ne contiennent aucun <code>printf</code> ni <code>scanf</code>.
+        Ils peuvent donc répondre à une question de validité ou de victoire sans
+        afficher de texte ni lire au clavier.
+      </p>
+
+      <h2>Rôle des fichiers et des modules</h2>
+      <div class="tableau-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Fichier</th>
+              <th>Rôle indiqué dans le README</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>jeu.c</code></td>
+              <td>Programme principal : enchaîne les parties et les tours.</td>
+            </tr>
+            <tr>
+              <td><code>lib/partie.h</code></td>
+              <td>
+                Types du jeu (<code>Contenu</code>, <code>Verdict</code>,
+                <code>Case</code>, <code>Coup</code>, <code>Joueur</code>,
+                <code>Partie</code>) et constantes.
+              </td>
+            </tr>
+            <tr>
+              <td><code>lib/partie.c</code></td>
+              <td>
+                Mise en place des joueurs, changement de tour, recherche du
+                vainqueur.
+              </td>
+            </tr>
+            <tr>
+              <td><code>lib/plateau.h</code> / <code>lib/plateau.c</code></td>
+              <td>
+                Placement des pions de départ, sens d'avance, comptage des pions
+                et dernière rangée atteinte.
+              </td>
+            </tr>
+            <tr>
+              <td><code>lib/coups.h</code> / <code>lib/coups.c</code></td>
+              <td>
+                Validation des coups, déplacement d'un pion et vérification de
+                l'existence d'un coup jouable.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>lib/ordinateur.h</code> / <code>lib/ordinateur.c</code>
+              </td>
+              <td>
+                Les deux stratégies de l'adversaire automatique et la liste de
+                ses coups valides.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>lib/affichage.h</code> / <code>lib/affichage.c</code>
+              </td>
+              <td>
+                Tout ce qui est écrit sur la sortie standard : séparation,
+                règles, plateau, tour, refus et résultat.
+              </td>
+            </tr>
+            <tr>
+              <td><code>lib/saisie.h</code> / <code>lib/saisie.c</code></td>
+              <td>
+                Tout ce qui est lu au clavier et les erreurs sur la sortie
+                d'erreur.
+              </td>
+            </tr>
+            <tr>
+              <td><code>Doxyfile</code></td>
+              <td>Configuration de la documentation Doxygen.</td>
+            </tr>
+            <tr>
+              <td><code>output/</code></td>
+              <td>
+                Jeux d'essais : saisies, sortie et erreurs de chaque partie
+                rejouée.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Pourquoi regrouper les informations dans des structures ?</h2>
+      <p>
+        Les informations qui vont ensemble sont regroupées dans des structures.
+        Les fonctions s'échangent ainsi des unités plutôt qu'une longue liste de
+        paramètres. Par exemple, <code>afficherPlateau</code> reçoit la partie
+        entière.
+      </p>
+      <p>
+        Une fonction qui modifie la partie reçoit un pointeur
+        <code>Partie *ptrPartie</code> : sans pointeur, elle ne travaillerait
+        que sur une copie. Une fonction qui lit seulement reçoit la partie
+        elle-même, sous la forme <code>Partie partie</code>.
+      </p>
+      <p>
+        Les énumérations <code>Contenu</code> et <code>Verdict</code> nomment
+        respectivement le contenu d'une case et la raison du refus d'un coup.
+      </p>
+
+      <h2>Compilation et exécution</h2>
+      <p>
+        Le README indique que, sous VS Code, la touche <code>F5</code> compile
+        le fichier actif <code>jeu.c</code> avec tous les modules du dossier
+        <code>lib/</code>, puis lance l'exécutable.
+      </p>
+      <pre><code>gcc -std=c23 -Wall -Werror jeu.c lib/*.c -o jeu -lm
+./jeu</code></pre>
+
+      <h2>Documentation du code</h2>
+      <p>
+        La documentation est générée avec Doxygen dans le dossier
+        <code>html/</code> à partir du fichier <code>Doxyfile</code>.
+      </p>
+      <pre><code>doxygen Doxyfile</code></pre>
+
+      <h2>Jeux d'essais</h2>
+      <p>
+        Les saisies peuvent être lues dans un fichier pour rejouer
+        automatiquement une partie. Chaque essai comporte trois fichiers :
+      </p>
+      <div class="tableau-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Extension</th>
+              <th>Contenu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.in</code></td>
+              <td>Les saisies des joueurs, une par ligne.</td>
+            </tr>
+            <tr>
+              <td><code>.out</code></td>
+              <td>La sortie standard : invites, plateau, refus et résultat.</td>
+            </tr>
+            <tr>
+              <td><code>.err</code></td>
+              <td>La sortie d'erreur, donc uniquement les vraies erreurs.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Commande indiquée dans le README pour rejouer le premier essai :</p>
+      <pre><code>./jeu &lt; output/partie-01.in &gt; output/partie-01.out 2&gt; output/partie-01.err</code></pre>
+      <p>Pour rejouer les six essais :</p>
+      <pre><code>for n in 01 02 03 04 05 06; do
+  ./jeu &lt; output/partie-$n.in &gt; output/partie-$n.out 2&gt; output/partie-$n.err
+done</code></pre>
+
+      <h2>Résultats des essais enregistrés</h2>
+      <div class="tableau-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Essai</th>
+              <th>Ce qu'il couvre</th>
+              <th>Code retour</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>partie-01</code></td>
+              <td>
+                Deux joueurs : les cinq coups refusés possibles, puis victoire
+                des Blancs.
+              </td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><code>partie-02</code></td>
+              <td>Deux joueurs : victoire des Noirs.</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><code>partie-03</code></td>
+              <td>Deux parties enchaînées ; chaque camp gagne une fois.</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><code>partie-04</code></td>
+              <td>Les saisies s'arrêtent au milieu de la partie.</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td><code>partie-05</code></td>
+              <td>
+                Contre l'ordinateur, approche 1 au hasard : les Blancs gagnent
+                en 11 coups.
+              </td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <td><code>partie-06</code></td>
+              <td>
+                Contre l'ordinateur, approche 2 meilleur coup : l'ordinateur
+                gagne en 32 coups.
+              </td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Quand les saisies s'arrêtent avant la fin de la partie, le programme
+        écrit un message sur la sortie d'erreur et s'arrête avec le code de
+        retour 1. Le README précise que <code>partie-04</code> est le seul essai
+        dont le fichier <code>.err</code> n'est pas vide.
+      </p>
+    </main>
+    <footer>
+      <p>Projet S101 — Breakthrough</p>
+      <p class="noms">
+        G2C · Epifanov Mohammed · Fashanu Timileyin Solomon · Gabtni Chaima
+      </p>
+      <p><a href="auteurs.txt">Consulter le fichier auteurs.txt</a></p>
+    </footer>
+  </body>
+</html>
